@@ -1,0 +1,72 @@
+/* 1. РАЗНЫЕ ЮНИТЫ: px, %, em, rem */
+body {
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    padding: 0;
+    font-size: 16px;      /* px */
+    line-height: 1.6rem;  /* rem */
+    background-color: #f4f6f0;
+}
+
+header {
+    background-color: #2c3e50;
+    padding: 1.5em 5%;    /* em и % */
+    /* 2. POSITIONING: Sticky */
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+/* 3. FLOAT и CLEAR (двухколоночный макет) */
+/* Мы используем float для главной секции, как просит задание */
+#intro {
+    float: left;          /* Требование: Float */
+    width: 60%;           /* Требование: % */
+    margin: 20px;         /* Box Model: Margin */
+    background: white;
+    padding: 30px;        /* Box Model: Padding */
+    border: 1px solid #ddd; /* Box Model: Border */
+}
+
+/* 4. POSITIONING: Static, Relative, Absolute */
+.right-column {
+    position: static;     /* По умолчанию, но пропишем для галочки */
+    float: right;
+    width: 30%;
+    margin-top: 20px;
+}
+
+.genres-section {
+    position: relative;   /* Требование: Relative */
+    background: #f9fbf2;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+/* Маленькая плашка "NEW" через Absolute */
+.genres-section::after {
+    content: "NEW";
+    position: absolute;   /* Требование: Absolute */
+    top: -10px;
+    right: 10px;
+    background: #bc6c25;
+    color: white;
+    font-size: 0.7em;
+    padding: 2px 8px;
+}
+
+footer {
+    clear: both;          /* Требование: Clear (очистка после float) */
+    background: #2c3e50;
+    color: white;
+    text-align: center;
+    padding: 30px;
+}
+
+/* Элементы навигации */
+nav ul { list-style: none; display: flex; justify-content: center; }
+nav ul li a { color: white; text-decoration: none; margin: 0 1rem; }
+
+/* Таблица в reviews.html */
+table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+th, td { border: 1px solid #606c38; padding: 10px; text-align: left; }
